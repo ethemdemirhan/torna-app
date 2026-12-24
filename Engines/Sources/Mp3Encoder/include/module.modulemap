@@ -1,0 +1,4 @@
+module Mp3Encoder {
+    header "lame.h"
+    export *
+}

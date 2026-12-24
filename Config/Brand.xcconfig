@@ -1,0 +1,10 @@
+// The only place that contains the product name. Change it with scripts/rename.sh.
+APP_DISPLAY_NAME = Torna
+// Shown after the name in the main window. May be empty. It belongs to the name, so a rename replaces it.
+APP_TAGLINE = Transform Or Reshape Nearly Anything
+
+// codesign cannot seal an executable with non-ASCII letters in its name, so this stays neutral.
+APP_EXECUTABLE_NAME = DropWheel
+
+// Neutral on purpose and never changed: permissions and settings are tied to it.
+APP_BUNDLE_ID = io.github.ethemdemirhan.dropwheel

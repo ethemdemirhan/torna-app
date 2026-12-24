@@ -1,0 +1,44 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		0000000000000000A0000003 = {isa = PBXNativeTarget; buildConfigurationList = 0000000000000000A0000004; buildPhases = (0000000000000000A0000005, 0000000000000000A0000006, 0000000000000000A0000007, 0000000000000000A0000001); buildRules = (); dependencies = (0000000000000000A0000002); fileSystemSynchronizedGroups = (0000000000000000A0000008); name = App; packageProductDependencies = (0000000000000000A0000009); productName = App; productReference = 0000000000000000A000000A; productType = "com.apple.product-type.application"; };
+		0000000000000000A000000B = {isa = PBXNativeTarget; buildConfigurationList = 0000000000000000A000000C; buildPhases = (0000000000000000A000000D, 0000000000000000A000000E, 0000000000000000A000000F); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (0000000000000000A0000010); name = ConversionService; packageProductDependencies = (0000000000000000A0000011); productName = ConversionService; productReference = 0000000000000000A0000012; productType = "com.apple.product-type.xpc-service"; };
+		0000000000000000A0000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000A0000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (0000000000000000A0000013); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000A0000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000A0000013 = {isa = PBXBuildFile; productRef = 0000000000000000A0000009; };
+		0000000000000000A0000009 = {isa = XCSwiftPackageProductDependency; productName = AppModules; };
+		0000000000000000A000000D = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000A000000E = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (0000000000000000A0000014); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000A000000F = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000A0000014 = {isa = PBXBuildFile; productRef = 0000000000000000A0000011; };
+		0000000000000000A0000011 = {isa = XCSwiftPackageProductDependency; productName = ServiceModules; };
+		0000000000000000A0000001 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(CONTENTS_FOLDER_PATH)/XPCServices"; dstSubfolderSpec = 16; files = (0000000000000000A0000015); name = "Embed XPC Services"; runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000A0000015 = {isa = PBXBuildFile; fileRef = 0000000000000000A0000012; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0000000000000000A0000002 = {isa = PBXTargetDependency; target = 0000000000000000A000000B; targetProxy = 0000000000000000A0000016; };
+		0000000000000000A0000016 = {isa = PBXContainerItemProxy; containerPortal = 0000000000000000A0000017; proxyType = 1; remoteGlobalIDString = 0000000000000000A000000B; remoteInfo = ConversionService; };
+		0000000000000000A0000008 = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		0000000000000000A0000010 = {isa = PBXFileSystemSynchronizedRootGroup; path = Service; sourceTree = "<group>"; };
+		0000000000000000A000000A = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000A0000012 = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = ConversionService.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000A0000018 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Debug.xcconfig; sourceTree = "<group>"; };
+		0000000000000000A0000019 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Release.xcconfig; sourceTree = "<group>"; };
+		0000000000000000A000001A = {isa = PBXGroup; children = (0000000000000000A000000A, 0000000000000000A0000012); name = Products; sourceTree = "<group>"; };
+		0000000000000000A000001B = {isa = PBXGroup; children = (0000000000000000A0000008, 0000000000000000A0000010, 0000000000000000A0000018, 0000000000000000A0000019, 0000000000000000A000001A); sourceTree = "<group>"; };
+		0000000000000000A000001C = {isa = XCLocalSwiftPackageReference; relativePath = Modules; };
+		0000000000000000A0000017 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; }; buildConfigurationList = 0000000000000000A000001D; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, tr, Base); mainGroup = 0000000000000000A000001B; packageReferences = (0000000000000000A000001C); productRefGroup = 0000000000000000A000001A; projectDirPath = ""; projectRoot = ""; targets = (0000000000000000A0000003, 0000000000000000A000000B); };
+		0000000000000000A000001E = {isa = XCBuildConfiguration; baseConfigurationReference = 0000000000000000A0000018; buildSettings = {}; name = Debug; };
+		0000000000000000A000001F = {isa = XCBuildConfiguration; baseConfigurationReference = 0000000000000000A0000019; buildSettings = {}; name = Release; };
+		0000000000000000A000001D = {isa = XCConfigurationList; buildConfigurations = (0000000000000000A000001E, 0000000000000000A000001F); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		0000000000000000A0000020 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "$(APP_DISPLAY_NAME)"; EXECUTABLE_NAME = "$(APP_EXECUTABLE_NAME)"; PRODUCT_MODULE_NAME = App; PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)"; INFOPLIST_FILE = "Config/App-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/App.entitlements; LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks"; }; name = Debug; };
+		0000000000000000A0000021 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "$(APP_DISPLAY_NAME)"; EXECUTABLE_NAME = "$(APP_EXECUTABLE_NAME)"; PRODUCT_MODULE_NAME = App; PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)"; INFOPLIST_FILE = "Config/App-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/App.entitlements; LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks"; }; name = Release; };
+		0000000000000000A0000004 = {isa = XCConfigurationList; buildConfigurations = (0000000000000000A0000020, 0000000000000000A0000021); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		0000000000000000A0000022 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = ConversionService; PRODUCT_MODULE_NAME = ConversionServiceMain; PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).conversion"; INFOPLIST_FILE = "Config/Service-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/Service.entitlements; SKIP_INSTALL = YES; LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks"; }; name = Debug; };
+		0000000000000000A0000023 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = ConversionService; PRODUCT_MODULE_NAME = ConversionServiceMain; PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).conversion"; INFOPLIST_FILE = "Config/Service-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/Service.entitlements; SKIP_INSTALL = YES; LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks"; }; name = Release; };
+		0000000000000000A000000C = {isa = XCConfigurationList; buildConfigurations = (0000000000000000A0000022, 0000000000000000A0000023); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 0000000000000000A0000017;
+}

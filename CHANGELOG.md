@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
+
+## [0.1.0] - 2026-12-24
+
+First public version.
+
+### Added
+
+- Wheel that opens while files are dragged: Shift converts, Command opens tools, Control runs file actions
+- Conversion of pictures, documents, tables, subtitles, sound, movies and archives
+- 22 tools, with a preview and undo where a result is edited
+- Shelf whose files can be converted together, history of the last 50 operations, and pasting with Command+V
+- Separate sandboxed service for everything that reads the content of a file
+- Local log without file names, paths or content, and an export for support
+- English and Turkish interface, keyboard and VoiceOver support
