@@ -175,7 +175,7 @@ public struct AnimationConverter: Converter {
         else { throw CodedError(.conversionFailed) }
         CGImageDestinationSetProperties(target, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
         let properties = [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: delay / 100]] as CFDictionary
-        let stall = StallGuard(reader, seconds: job.limits.frameSeconds)
+        let next = StallGuard(reader, seconds: job.limits.frameSeconds).reading(output)
         try await OwnThread.run {
             defer { reader.cancelReading() }
             var last: CGImage?
@@ -184,7 +184,7 @@ public struct AnimationConverter: Converter {
             while added < count {
                 try OwnThread.checkCancellation()
                 try autoreleasepool {
-                    if let buffer = stall.next(output) {
+                    if let buffer = next() {
                         guard let pixels = CMSampleBufferGetImageBuffer(buffer) else { return }
                         last = try Self.image(pixels)
                     } else { guard reader.status == .completed, last != nil else { throw CodedError(.inputDamaged) } }

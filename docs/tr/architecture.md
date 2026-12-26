@@ -57,7 +57,7 @@ Uygulama pencereleri gösterir ve bayt taşır. Dosyaların içeriğini servis o
 - HTML, RTF, SVG, Office, EPUB, Matroska, TAR ve eski ikili Office dosyalarını bu projenin kodu okur. Tarayıcı motoru kullanılmaz, dosyanın gösterdiği hiçbir şey yüklenmez.
 - MOV ve MP4 mümkünse yeniden sıkıştırılmadan paketlenir. Mümkün değilse sonuç, sıkıştırıldığını söyler.
 - Birden çok sayfa tek FD içinde, boyut listesiyle döner. Uygulama listeyi denetler ve klasörü ancak tamamlanınca gösterir.
-- AVFoundation bir iş parçacığını uzun süre tutabilir. Böyle işler kendi iş parçacığında çalışır (`OwnThread`), çözülemeyen videoyu `StallGuard` bitirir.
+- AVFoundation bir iş parçacığını uzun süre tutabilir. Böyle işler kendi iş parçacığında çalışır (`OwnThread`), çözülemeyen videoyu `StallGuard` bitirir. macOS 27.3'ten beri iptal, sistemin beklemesini sona erdirmiyor. Bu yüzden iş onu beklemeden biter, bekleyen iş parçacığı servis süreciyle birlikte kapanır.
 
 ## Araçlar
 

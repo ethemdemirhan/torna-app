@@ -57,7 +57,7 @@ The app shows windows and moves bytes. The service reads the content of files. I
 - HTML, RTF, SVG, Office, EPUB, Matroska, TAR and old binary Office files are read by code in this project. No browser engine is used, and nothing that a file refers to is loaded.
 - MOV and MP4 are repacked without compressing again when possible. Otherwise the result says that they were compressed.
 - Several pages come back in one FD with a list of sizes. The app checks the list and shows the folder only when it is complete.
-- AVFoundation can block a thread for a long time, so such work runs on a thread of its own (`OwnThread`), and `StallGuard` ends a movie that cannot be decoded.
+- AVFoundation can block a thread for a long time, so such work runs on a thread of its own (`OwnThread`), and `StallGuard` ends a movie that cannot be decoded. Since macOS 27.3 cancelling no longer ends the wait of the system, so the job goes on without it, and the waiting thread ends with the service process.
 
 ## Tools
 

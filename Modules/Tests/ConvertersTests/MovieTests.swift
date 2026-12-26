@@ -293,6 +293,24 @@ import Testing
         #expect(ContinuousClock.now - started < .seconds(20))
     }
 
+    /// The tools read picture and sound at the same time, and neither may keep the other waiting.
+    @Test(.timeLimit(.minutes(1))) func undecodableMoviesEndInToolsToo() async throws {
+        let info = try await MediaInfo(MediaConverter.asset(try sample("stalls.mov")), failure: .inputDamaged)
+        let timeline = try MediaTools.timeline([.init(info: info, span: nil)], sound: true)
+        let composition = try await MediaTools.upright(timeline, info, info.size)
+        var render = MediaRender(
+            timeline: timeline, audioTrack: try await timeline.loadTracks(withMediaType: .audio).first,
+            videoTrack: try await timeline.loadTracks(withMediaType: .video).first, seconds: info.seconds)
+        render.picture = .movie(composition, .init(bitRate: 500_000, isHEVC: false))
+        render.sound = .init(rate: 44_100, channels: 2)
+        render.frameSeconds = 1
+        let started = ContinuousClock.now
+        await #expect(throws: CodedError(.inputDamaged)) {
+            try await render.write(to: folder.appending(path: "stalled.mp4"), as: .mp4, progress: { _ in })
+        }
+        #expect(ContinuousClock.now - started < .seconds(20))
+    }
+
     /// Numbers of the file at the edge of what fits must not end the service.
     @Test func hugeNumbersAreRefused() throws {
         let block = element(Matroska.simpleBlock, Data([0x81, 0x7F, 0xFF, 0x80, 1]))

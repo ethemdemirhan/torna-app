@@ -40,6 +40,7 @@ struct MediaRender: @unchecked Sendable {
     var picture = Picture.none
     var sound: Sound?
     var metadata: [AVMetadataItem] = []
+    var frameSeconds = Limits().frameSeconds
 
     func write(to url: URL, as type: AVFileType, progress: @escaping @Sendable (Double) -> Void) async throws {
         let reader: AVAssetReader
@@ -49,11 +50,12 @@ struct MediaRender: @unchecked Sendable {
             writer = try AVAssetWriter(outputURL: url, fileType: type)
         } catch { throw CodedError(.conversionFailed) }
         writer.metadata = metadata
+        let stall = StallGuard(reader, seconds: frameSeconds)
         var pumps: [Pump] = []
-        if let pump = try picturePump(reader, writer, progress: progress) { pumps.append(pump) }
+        if let pump = try picturePump(reader, writer, stall, progress: progress) { pumps.append(pump) }
         // Only one of them reports, or the progress would jump.
         let silent: @Sendable (Double) -> Void = { _ in }
-        if let pump = try soundPump(reader, writer, type, progress: pumps.isEmpty ? progress : silent) { pumps.append(pump) }
+        if let pump = try soundPump(reader, writer, stall, type, progress: pumps.isEmpty ? progress : silent) { pumps.append(pump) }
         guard !pumps.isEmpty else { throw CodedError(.conversionFailed) }
 
         if !reader.outputs.isEmpty { guard reader.startReading() else { throw CodedError(.inputDamaged) } }
@@ -75,7 +77,7 @@ struct MediaRender: @unchecked Sendable {
     // MARK: Picture
 
     private func picturePump(
-        _ reader: AVAssetReader, _ writer: AVAssetWriter, progress: @escaping @Sendable (Double) -> Void
+        _ reader: AVAssetReader, _ writer: AVAssetWriter, _ stall: StallGuard, progress: @escaping @Sendable (Double) -> Void
     ) throws -> Pump? {
         let size: CGSize
         let rate: Double
@@ -92,8 +94,7 @@ struct MediaRender: @unchecked Sendable {
             guard reader.canAdd(output) else { throw CodedError(.conversionFailed) }
             reader.add(output)
             (size, rate, encoding) = (composition.renderSize, 1 / max(composition.frameDuration.seconds, 0.001), chosen)
-            let stall = StallGuard(reader, seconds: Limits().frameSeconds)
-            next = { stall.next(output) }
+            next = stall.reading(output)
         case .still(let image, let chosen):
             let pixels = try Self.pixelBuffer(image, CGSize(width: image.width, height: image.height))
             var frame: Int64 = 0
@@ -172,7 +173,8 @@ struct MediaRender: @unchecked Sendable {
     // MARK: Sound
 
     private func soundPump(
-        _ reader: AVAssetReader, _ writer: AVAssetWriter, _ type: AVFileType, progress: @escaping @Sendable (Double) -> Void
+        _ reader: AVAssetReader, _ writer: AVAssetWriter, _ stall: StallGuard, _ type: AVFileType,
+        progress: @escaping @Sendable (Double) -> Void
     ) throws -> Pump? {
         guard let sound, let audioTrack else { return nil }
         let output = Self.soundOutput([audioTrack], rate: sound.rate, channels: sound.channels)
@@ -185,8 +187,9 @@ struct MediaRender: @unchecked Sendable {
         input.expectsMediaDataInRealTime = false
         guard writer.canAdd(input) else { throw CodedError(.conversionFailed) }
         writer.add(input)
+        let next = stall.reading(output, isLimited: false)
         return Pump(writer: writer, input: input, seconds: seconds, progress: progress) {
-            guard let buffer = output.copyNextSampleBuffer() else { return nil }
+            guard let buffer = next() else { return nil }
             let time = CMSampleBufferGetPresentationTimeStamp(buffer)
             let changed = sound.filter.apply(
                 try Self.samples(buffer), channels: sound.channels, start: time.seconds, rate: sound.rate)
