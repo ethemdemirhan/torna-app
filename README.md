@@ -78,7 +78,7 @@ The wheel shows only what is possible for the files you chose. The [user guide](
 
 ## Installation
 
-1. Download `Torna-0.1.0.dmg` from the [latest release](https://github.com/ethemdemirhan/torna-app/releases/latest). It runs on macOS 14 or later, on Apple silicon and Intel.
+1. Download `Torna-0.1.1.dmg` from the [latest release](https://github.com/ethemdemirhan/torna-app/releases/latest). It runs on macOS 14 or later, on Apple silicon and Intel.
 2. Open it and drag Torna to **Applications**. Any other folder works too, for example one in your home folder.
 3. Open Torna. macOS will say that it could not verify the app, see below.
 4. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Torna. This is needed once per version. macOS may ask for an administrator password, and an organization can forbid this step on the Macs it manages.
@@ -86,7 +86,7 @@ The wheel shows only what is possible for the files you chose. The [user guide](
 **Why the warning?** Apple checks only apps of developers with a paid membership, and this project has none yet. The app is therefore not notarized. If you do not want to trust a download, build the app from its source. To compare your download with the published checksum:
 
 ```sh
-shasum -a 256 ~/Downloads/Torna-0.1.0.dmg
+shasum -a 256 ~/Downloads/Torna-0.1.1.dmg
 ```
 
 ### Building from source
@@ -100,7 +100,7 @@ scripts/build.sh Release
 open .build/Release/Torna.app
 ```
 
-Version 0.1.0 was tested on Apple silicon with macOS 26 and 27. macOS 14, macOS 15 and Intel Macs have not been tested yet, so reports are welcome.
+Version 0.1.0 was tested on Apple silicon with macOS 26 and 27, version 0.1.1 with macOS 27. macOS 14, macOS 15 and Intel Macs have not been tested yet, so reports are welcome.
 
 ## Documentation
 

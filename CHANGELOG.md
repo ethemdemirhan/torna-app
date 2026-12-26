@@ -2,6 +2,16 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## [0.1.1] - 2026-12-26
+
+### Changed
+
+- Shift, Command and Control open no wheel while files are dragged off the shelf. **Convert…** and **Tools…** stay in the menu of a right click
+
+### Fixed
+
+- On macOS 27.3 the conversion of a movie that cannot be decoded never ended. It now ends with an error
+
 ## [0.1.0] - 2026-12-24
 
 First public version.

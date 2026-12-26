@@ -78,7 +78,7 @@ codesign -d --entitlements - /Applications/Torna.app/Contents/XPCServices/Conver
 
 ## Kurulum
 
-1. [Son sürümden](https://github.com/ethemdemirhan/torna-app/releases/latest) `Torna-0.1.0.dmg` dosyasını indirin. macOS 14 veya sonrasında, Apple Silicon ve Intel Mac'lerde çalışır.
+1. [Son sürümden](https://github.com/ethemdemirhan/torna-app/releases/latest) `Torna-0.1.1.dmg` dosyasını indirin. macOS 14 veya sonrasında, Apple Silicon ve Intel Mac'lerde çalışır.
 2. Dosyayı açıp Torna'yı **Applications** klasörüne sürükleyin. Başka bir klasör de olur, örneğin ev klasörünüzdeki bir klasör.
 3. Torna'yı açın. macOS uygulamayı doğrulayamadığını söyler, nedeni aşağıda.
 4. **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü açın, aşağı inin ve Torna'nın yanındaki **Yine de Aç** düğmesine basın. Bu, her sürüm için bir kez gerekir. macOS yönetici parolası isteyebilir, kurumlar da yönettikleri Mac'lerde bu adımı kapatabilir.
@@ -86,7 +86,7 @@ codesign -d --entitlements - /Applications/Torna.app/Contents/XPCServices/Conver
 **Neden uyarı çıkıyor?** Apple yalnızca ücretli üyeliği olan geliştiricilerin uygulamalarını denetler, bu projenin henüz üyeliği yok. Bu yüzden uygulama Apple onaylı (notarized) değil. İndirilen dosyaya güvenmek istemezseniz uygulamayı kaynağından derleyebilirsiniz. İndirdiğiniz dosyayı yayımlanan özetle karşılaştırmak için:
 
 ```sh
-shasum -a 256 ~/Downloads/Torna-0.1.0.dmg
+shasum -a 256 ~/Downloads/Torna-0.1.1.dmg
 ```
 
 ### Kaynaktan derlemek
@@ -100,7 +100,7 @@ scripts/build.sh Release
 open .build/Release/Torna.app
 ```
 
-0.1.0 sürümü Apple Silicon üzerinde macOS 26 ve 27 ile denendi. macOS 14, macOS 15 ve Intel Mac'ler henüz denenmedi, geri bildiriminizi bekleriz.
+0.1.0 sürümü Apple Silicon üzerinde macOS 26 ve 27 ile, 0.1.1 sürümü macOS 27 ile denendi. macOS 14, macOS 15 ve Intel Mac'ler henüz denenmedi, geri bildiriminizi bekleriz.
 
 ## Belgeler
 
