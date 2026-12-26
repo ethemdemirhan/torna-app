@@ -64,14 +64,8 @@ final class WheelController {
         }
     }
 
-    /// Files are dragged out of a window of this app. The monitors above see only other apps.
-    func ownDragBegan() {
-        view.forgetFiles()
-        tracker.dragBegan()
-        watchButton()
-    }
-
-    func ownDragEnded() { dragEnded() }
+    /// Files dragged off the shelf are on their way to another place, so the keys open no wheel for them.
+    func ownDragBegan() { tracker.ignoreDrag() }
 
     /// Keyboard and VoiceOver path.
     func open(

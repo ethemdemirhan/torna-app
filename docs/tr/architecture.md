@@ -70,7 +70,7 @@ Uygulama pencereleri gösterir ve bayt taşır. Dosyaların içeriğini servis o
 ## Dosya eylemleri, raf ve geçmiş
 
 - Orijinali değiştirebilen tek kod `FileMove`dur. Aynı birimde `RENAME_EXCL` ile taşır. Başka birime kopyalar, bayt bayt karşılaştırır, kaynağın değişmediğini denetler ve ancak sonra siler.
-- Raf bellekteki bir listedir, dışarı sürüklemede yalnızca kopyalamaya izin verir.
+- Raf bellekteki bir listedir, dışarı sürüklemede yalnızca kopyalamaya izin verir. Bu sürüklemede çark açılmaz.
 - Geçmiş, son 50 dönüşüm ve taşımayı uygulamanın özel klasöründeki tek dosyada tutar.
 
 ## İptal, süre sınırları ve çökme

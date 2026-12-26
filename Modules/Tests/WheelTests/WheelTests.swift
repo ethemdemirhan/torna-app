@@ -89,15 +89,26 @@ import Testing
         #expect(tracker.update(changeCount: 3, isButtonDown: true, key: .actions) == .open(.actions))
     }
 
-    /// The counter was already seen when the drag in this app begins.
-    @Test func aDragInThisAppOpensTheWheelToo() {
+    @Test(arguments: [WheelKind.convert, .tools, .actions])
+    func aDragOffTheShelfOpensNoWheel(key: WheelKind) {
         var tracker = DragTracker(changeCount: 4)
-        #expect(tracker.update(changeCount: 4, isButtonDown: true, key: .convert) == nil)
-        tracker.dragBegan()
-        #expect(tracker.update(changeCount: 4, isButtonDown: true, key: nil) == nil)
-        #expect(tracker.update(changeCount: 4, isButtonDown: true, key: .tools) == .open(.tools))
-        tracker.dragEnded(changeCount: 4)
-        #expect(tracker.update(changeCount: 4, isButtonDown: true, key: .convert) == nil)
+        tracker.ignoreDrag()
+        // The counter moves with every drag, and the key may be pressed, released and pressed again.
+        #expect(tracker.update(changeCount: 5, isButtonDown: true, key: nil) == nil)
+        #expect(tracker.update(changeCount: 5, isButtonDown: true, key: key) == nil)
+        #expect(tracker.update(changeCount: 5, isButtonDown: true, key: nil) == nil)
+        #expect(tracker.update(changeCount: 5, isButtonDown: true, key: key) == nil)
+        #expect(tracker.update(changeCount: 5, isButtonDown: false, key: key) == nil)
+        // The next drag from another app works again.
+        #expect(tracker.update(changeCount: 6, isButtonDown: true, key: key) == .open(key))
+    }
+
+    /// The release of a drag in this app is not always seen, so the next press ends the pause as well.
+    @Test func aPressEndsThePauseAfterADragOffTheShelf() {
+        var tracker = DragTracker(changeCount: 4)
+        tracker.ignoreDrag()
+        tracker.mouseDown(changeCount: 5)
+        #expect(tracker.update(changeCount: 6, isButtonDown: true, key: .convert) == .open(.convert))
     }
 
     @Test func eachKeyOpensItsOwnWheel() {

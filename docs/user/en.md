@@ -44,7 +44,7 @@ The wheel shows only what is possible for the files you chose. When something co
 - **PAGES:** Only the preview inside the file is used. Sometimes that is just the first page.
 - **Redact:** Use **Solid black** for secrets. Blurred or pixelated areas can sometimes be recovered. The file name stays the same.
 - **Location:** The app tells you when a photo contains its location. The **Metadata** tool removes it.
-- **Shelf:** Keeps files at hand for a while. They stay where they are, and the shelf empties when you quit. Collect files from several folders, then drag them out together: Shift, Command and Control open the wheel here too. Results are saved next to their originals and also appear on the shelf, so you can drag them on to the folder you want. Or right-click and choose **Convert…** or **Tools…**
+- **Shelf:** Keeps files at hand for a while. They stay where they are, and the shelf empties when you quit. Collect files from several folders, then drag them out together. Shift, Command and Control open no wheel for files dragged off the shelf. To convert or edit them, right-click and choose **Convert…** or **Tools…** Results are saved next to their originals and also appear on the shelf, so you can drag them on to the folder you want.
 - **AirDrop:** macOS does the transfer. The app itself cannot connect to a network.
 
 ## Settings

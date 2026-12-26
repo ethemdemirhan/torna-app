@@ -44,7 +44,7 @@ Sürüklemeden de kullanabilirsiniz: **Dosya → Dosya Seç…**, ya da ana penc
 - **PAGES:** Yalnızca dosyanın içindeki önizleme kullanılır, bazen yalnızca ilk sayfadır.
 - **Gizle (Redact):** Gizli bilgi için **Düz siyah** kullanın. Bulanık veya pikselli alanlar bazen geri çözülebilir. Dosya adı değişmez.
 - **Konum:** Fotoğraf konum bilgisi taşıyorsa uygulama söyler. Silmek için **Bilgiler** aracını kullanın.
-- **Raf:** Dosyaları yalnızca geçici olarak el altında tutar, dosyalar yerinde kalır. Çıkınca boşalır. Farklı klasörlerden dosya toplayıp hepsini birlikte sürükleyin: Shift, Command ve Control çarkı burada da açar. Sonuçlar orijinallerin yanına kaydedilir ve rafta da görünür, oradan istediğiniz klasöre sürükleyebilirsiniz. Ya da sağ tıklayıp **Dönüştür…** veya **Araçlar…** seçin
+- **Raf:** Dosyaları yalnızca geçici olarak el altında tutar, dosyalar yerinde kalır. Çıkınca boşalır. Farklı klasörlerden dosya toplayıp hepsini birlikte sürükleyin. Raftan sürüklenen dosyalarda Shift, Command ve Control çark açmaz. Dönüştürmek veya düzenlemek için sağ tıklayıp **Dönüştür…** veya **Araçlar…** seçin. Sonuçlar orijinallerin yanına kaydedilir ve rafta da görünür, oradan istediğiniz klasöre sürükleyebilirsiniz.
 - **AirDrop:** Aktarımı macOS yapar. Uygulamanın kendisi ağa bağlanamaz.
 
 ## Ayarlar

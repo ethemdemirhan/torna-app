@@ -7,6 +7,7 @@ public struct DragTracker: Sendable {
 
     private var idleCount: Int
     private var isDragging = false
+    private var isIgnored = false
     private var lastKey: WheelKind?
 
     public init(changeCount: Int) { idleCount = changeCount }
@@ -14,12 +15,14 @@ public struct DragTracker: Sendable {
     public mutating func mouseDown(changeCount: Int) {
         idleCount = changeCount
         isDragging = false
+        isIgnored = false
         lastKey = nil
     }
 
-    /// A drag that starts in this app names itself, because its mouse events are not seen here.
-    public mutating func dragBegan() {
-        isDragging = true
+    /// A drag out of this app opens no wheel, whatever key is pressed, until the button is released.
+    public mutating func ignoreDrag() {
+        isDragging = false
+        isIgnored = true
         lastKey = nil
     }
 
@@ -33,11 +36,12 @@ public struct DragTracker: Sendable {
     public mutating func update(changeCount: Int, isButtonDown: Bool, key: WheelKind?) -> Action? {
         guard isButtonDown else {
             idleCount = changeCount
+            isIgnored = false
             lastKey = nil
             defer { isDragging = false }
             return isDragging ? .end : nil
         }
-        guard isDragging || changeCount != idleCount else { return nil }
+        guard !isIgnored, isDragging || changeCount != idleCount else { return nil }
         isDragging = true
         defer { lastKey = key }
         guard let key, key != lastKey else { return nil }

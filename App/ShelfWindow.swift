@@ -106,8 +106,8 @@ struct ShelfView: View {
     let preview: PreviewFile
     let run: (FileAction, [URL]) -> Void
     let openWheel: (WheelKind, [URL]) -> Void
-    /// True when files are dragged out of the shelf, false when that drag is over.
-    let dragging: (Bool) -> Void
+    /// Files are being dragged out of the shelf.
+    let dragBegan: () -> Void
 
     var body: some View {
         let text = language.text
@@ -115,7 +115,7 @@ struct ShelfView: View {
             ShelfTable(
                 items: model.shelf.items, selection: $model.selection, menu: menu(text),
                 add: { model.add($0) }, remove: { model.removeSelected() }, preview: { model.preview() },
-                copy: { run(.copy, model.selectedFiles) }, dragging: dragging)
+                copy: { run(.copy, model.selectedFiles) }, dragBegan: dragBegan)
                 .overlay {
                     if model.shelf.items.isEmpty {
                         Text(verbatim: text(.shelfEmpty)).font(.callout).foregroundStyle(.secondary)
@@ -168,7 +168,7 @@ private struct ShelfTable: NSViewRepresentable {
     let remove: () -> Void
     let preview: () -> Void
     let copy: () -> Void
-    let dragging: (Bool) -> Void
+    let dragBegan: () -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -185,7 +185,7 @@ private struct ShelfTable: NSViewRepresentable {
         table.registerForDraggedTypes([.fileURL])
         // Moving the files away is not offered. With .link, Finder would make aliases instead of copies.
         table.setDraggingSourceOperationMask(.copy, forLocal: false)
-        // The wheel and the main window take files from here as they do from Finder.
+        // The main window takes files from here as they do from Finder.
         table.setDraggingSourceOperationMask(.copy, forLocal: true)
         table.onKey = { [coordinator = context.coordinator] in coordinator.handle($0) }
         context.coordinator.table = table
@@ -213,7 +213,7 @@ private struct ShelfTable: NSViewRepresentable {
         enum Key { case remove, preview, copy }
         var onKey: ((Key) -> Void)?
 
-        /// The keys choose the wheel. Otherwise Command and Control would forbid the copy, and nothing could be dropped.
+        /// Dragging always copies. Otherwise Command and Control would forbid the copy, and nothing could be dropped.
         override func ignoreModifierKeys(for session: NSDraggingSession) -> Bool { true }
 
         override func keyDown(with event: NSEvent) {
@@ -282,12 +282,7 @@ private struct ShelfTable: NSViewRepresentable {
         func tableView(
             _ tableView: NSTableView, draggingSession session: NSDraggingSession, willBeginAt screenPoint: NSPoint,
             forRowIndexes rowIndexes: IndexSet
-        ) { parent.dragging(true) }
-
-        func tableView(
-            _ tableView: NSTableView, draggingSession session: NSDraggingSession, endedAt screenPoint: NSPoint,
-            operation: NSDragOperation
-        ) { parent.dragging(false) }
+        ) { parent.dragBegan() }
 
         func tableView(
             _ tableView: NSTableView, validateDrop info: any NSDraggingInfo, proposedRow row: Int,

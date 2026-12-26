@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         language: environment.language, model: environment.shelf, preview: environment.preview,
         run: { [weak self] in self?.environment.actions.run($0, $1) },
         openWheel: { [weak self] in self?.openWheel($0, for: $1) },
-        dragging: { [weak self] in $0 ? self?.wheel.ownDragBegan() : self?.wheel.ownDragEnded() }))
+        dragBegan: { [weak self] in self?.wheel.ownDragBegan() }))
     private let logModel: LogModel
     private lazy var wheel = WheelController(
         language: environment.language, model: environment.wheel, log: environment.log

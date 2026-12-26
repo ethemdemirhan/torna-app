@@ -70,7 +70,7 @@ The app shows windows and moves bytes. The service reads the content of files. I
 ## File actions, shelf and history
 
 - `FileMove` is the only code that can change an original. On the same volume it renames with `RENAME_EXCL`. To another volume it copies, compares byte by byte, checks that the source did not change, and only then deletes it.
-- The shelf is a list in memory and allows only copying when files are dragged out.
+- The shelf is a list in memory and allows only copying when files are dragged out. Such a drag opens no wheel.
 - The history keeps the last 50 conversions and moves in one file inside the container.
 
 ## Cancelling, time limits and crashes
