@@ -102,6 +102,25 @@ open .build/Release/Torna.app
 
 0.1.0 sürümü Apple Silicon üzerinde macOS 26 ve 27 ile, 0.1.1, 0.1.2 ve 0.1.3 sürümleri macOS 27 ile denendi. macOS 14, macOS 15 ve Intel Mac'ler henüz denenmedi, geri bildiriminizi bekleriz.
 
+### Güncelleme
+
+Torna güncellemeleri kendisi denetlemez. Yeni sürümler [sürümler sayfasında](https://github.com/ethemdemirhan/torna-app/releases) yayımlanır, GitHub'da **Watch → Custom → Releases** seçerseniz size bildirilir.
+
+Önce Torna'dan çıkın. Raf listesi boşalır, dosyalarınız ve ayarlarınız kalır. Sonra:
+
+- **İndirilen uygulama:** yeni `.dmg` dosyasını yukarıdaki gibi kurun ve **Değiştir** seçeneğini seçin.
+- **Kaynaktan derlenen uygulama:** `torna-app` klasöründe şunları çalıştırın. **Applications** içindeki kopya, yalnızca derleme başarılı olursa yenisiyle değişir:
+
+```sh
+git pull --ff-only &&
+  scripts/build.sh Release &&
+  rm -rf /Applications/Torna.app &&
+  ditto .build/Release/Torna.app /Applications/Torna.app &&
+  open /Applications/Torna.app
+```
+
+Güncellemeden sonra macOS klasör izinlerini yeniden sorabilir.
+
 ## Belgeler
 
 | Belge | İçerik |

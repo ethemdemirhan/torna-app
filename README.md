@@ -102,6 +102,25 @@ open .build/Release/Torna.app
 
 Version 0.1.0 was tested on Apple silicon with macOS 26 and 27, versions 0.1.1 to 0.1.3 with macOS 27. macOS 14, macOS 15 and Intel Macs have not been tested yet, so reports are welcome.
 
+### Updating
+
+Torna never looks for updates itself. New versions are on the [releases page](https://github.com/ethemdemirhan/torna-app/releases), and **Watch → Custom → Releases** on GitHub tells you about them.
+
+Quit Torna first. This empties the shelf list, but your files and settings stay. Then:
+
+- **Downloaded app:** install the new `.dmg` as above and choose **Replace**.
+- **Built from source:** run this in the `torna-app` folder. Only if the build succeeds, it replaces the copy in **Applications**:
+
+```sh
+git pull --ff-only &&
+  scripts/build.sh Release &&
+  rm -rf /Applications/Torna.app &&
+  ditto .build/Release/Torna.app /Applications/Torna.app &&
+  open /Applications/Torna.app
+```
+
+macOS may ask for folder permissions again after an update.
+
 ## Documentation
 
 | Document | Content |
