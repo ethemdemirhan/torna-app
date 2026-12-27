@@ -66,6 +66,7 @@ private struct ActivityRow: View {
     let preview: PreviewFile
     let run: (FileAction, [URL]) -> Void
     @State private var isPreviewed = false
+    @State private var isSlow = false
     let showFailure: () -> Void
 
     var body: some View {
@@ -75,7 +76,10 @@ private struct ActivityRow: View {
                 Text(verbatim: row.output?.lastPathComponent ?? row.source.lastPathComponent)
                     .lineLimit(1).truncationMode(.middle)
                 Text(verbatim: status).font(.callout).foregroundStyle(.secondary)
-                if row.state == .running { ProgressView(value: row.progress).controlSize(.small) }
+                if row.state == .running {
+                    ProgressView(value: row.progress).controlSize(.small).task(id: row.progress) { await watchProgress() }
+                    if isSlow { Label(text(.jobPreparing), systemImage: "info.circle").font(.callout).foregroundStyle(.secondary) }
+                }
                 ForEach(row.notices, id: \.self) { notice in
                     Label(explain(notice), systemImage: "info.circle").font(.callout).foregroundStyle(.secondary)
                 }
@@ -99,6 +103,15 @@ private struct ActivityRow: View {
         }
         .buttonStyle(.borderless)
         .padding(.vertical, 4)
+    }
+
+    /// Runs again after every step forward. Without the hint, a long first text recognition looks like a hang.
+    private func watchProgress() async {
+        isSlow = false
+        guard case .conversion(let output) = row.kind,
+              FormatCatalog.recognizesText(from: FileFormat(fileExtension: row.source.pathExtension), to: output) else { return }
+        do { try await Task.sleep(for: .seconds(4)) } catch { return }
+        isSlow = true
     }
 
     private var symbol: (name: String, color: Color) {

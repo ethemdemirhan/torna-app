@@ -38,6 +38,7 @@ public enum TextKey: String, Sendable, CaseIterable {
     case mainClear = "main.clear"
     case jobWaiting = "job.waiting"
     case jobRunning = "job.running"
+    case jobPreparing = "job.preparing"
     case jobCompleted = "job.completed"
     case jobCancelled = "job.cancelled"
     case jobShowInFinder = "job.showInFinder"

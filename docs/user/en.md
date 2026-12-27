@@ -63,6 +63,7 @@ The wheel shows only what is possible for the files you chose. When something co
 | It asks for the folder again | The folder may have moved, or the disk changed. Allow it once more |
 | PDF with a password | You are asked for it, and it is not stored. The new file opens without a password |
 | MKV or WEBM does not convert | This Mac may not support the codec, for example VP8, or AV1 without hardware support |
+| The first scanned PDF takes a minute or more | macOS prepares its text recognition for the app once, and possibly again after an update. Later scans take seconds |
 | A conversion waited for a long time | The service is stopped when a file is too heavy or damaged, and you see an error. The next file is not affected but may start a few seconds later |
 | It does not open at login | Allow it in System Settings → General → Login Items |
 | macOS refuses to open the app | The app is not notarized by Apple. If you downloaded it from the project's GitHub page, choose **System Settings → Privacy & Security → Open Anyway** |

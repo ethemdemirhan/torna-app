@@ -351,6 +351,12 @@ final class Sandbox {
 }
 
 @Suite struct FormatCatalogTests {
+    @Test func onlyTextFromPDFNeedsRecognition() {
+        let outputs = FormatCatalog.outputs(for: .pdf).filter { FormatCatalog.recognizesText(from: .pdf, to: $0) }
+        #expect(outputs == [.txt, .docx, .md, .xlsx, .epub])
+        #expect(!FormatCatalog.recognizesText(from: .docx, to: .md) && !FormatCatalog.recognizesText(from: nil, to: .md))
+    }
+
     @Test func offersOnlyWhatEveryFileSupports() {
         #expect(FormatCatalog.outputs(for: [.png]) == [.jpg, .heic, .tiff, .bmp, .webp, .avif, .pdf])
         #expect(FormatCatalog.outputs(for: [.png, .png]) == [.jpg, .heic, .tiff, .bmp, .webp, .avif, .pdf])

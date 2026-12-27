@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+
+- When a scanned PDF waits for the text recognition of macOS, the list says so
+
 ### Fixed
 
 - The wheel opened empty and filled only after the pointer moved

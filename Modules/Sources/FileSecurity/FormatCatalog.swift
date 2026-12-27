@@ -27,6 +27,11 @@ public enum FormatCatalog {
         groups.first { $0.inputs.contains(input) }?.outputs.filter { $0 != input } ?? []
     }
 
+    /// Scanned pages are recognized as text for these pairs. The first time, macOS prepares its model, which takes a minute or more.
+    public static func recognizesText(from input: FileFormat?, to output: FileFormat) -> Bool {
+        input == .pdf && [.txt, .md, .docx, .epub, .xlsx].contains(output)
+    }
+
     /// Formats that every selected file can be converted to.
     public static func outputs(for inputs: [FileFormat?]) -> [FileFormat] {
         guard let first = inputs.first, let first else { return [] }

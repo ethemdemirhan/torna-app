@@ -63,6 +63,7 @@ Sürüklemeden de kullanabilirsiniz: **Dosya → Dosya Seç…**, ya da ana penc
 | Klasör izni yeniden soruluyor | Klasör taşınmış veya disk değişmiş olabilir. İzni bir kez daha verin |
 | Parolalı PDF | Parola sorulur ve saklanmaz. Yeni dosya parolasız açılır |
 | MKV veya WEBM dönüşmüyor | Görüntünün kodeği bu Mac'te desteklenmiyor olabilir (ör. VP8, donanımsız AV1) |
+| İlk taranmış PDF bir dakikadan uzun sürüyor | macOS metin tanımayı uygulama için bir kez hazırlar, güncellemeden sonra yineleyebilir. Sonraki taramalar saniyeler sürer |
 | Dönüşüm uzun süre bekledi | Çok ağır veya bozuk dosyada servis durdurulur ve hata gösterilir. Sonraki dosya etkilenmez, ama birkaç saniye gecikebilir |
 | Oturum açılınca başlamıyor | Sistem Ayarları → Genel → Oturum Açma Öğeleri bölümünde uygulamaya izin verin |
 | macOS uygulamayı açmıyor | Uygulama Apple onaylı (notarized) değildir. Projenin GitHub sayfasından indirdiyseniz **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç** yolunu kullanın |

@@ -1871,6 +1871,23 @@
         }
       }
     },
+    "job.preparing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still working. For a scanned page, macOS first prepares its text recognition. This can take a few minutes the first time."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma sürüyor. Taranmış sayfa için macOS önce metin tanımayı hazırlar. Bu, ilk seferde birkaç dakika sürebilir."
+          }
+        }
+      }
+    },
     "job.running": {
       "extractionState": "manual",
       "localizations": {
