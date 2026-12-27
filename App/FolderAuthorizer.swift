@@ -63,17 +63,26 @@ final class FolderAuthorizer: FolderAuthorizing {
         try await ask(language.text(.moveMessage), prompt: .moveChoose, startingAt: nil)
     }
 
-    private func ask(_ message: String, prompt: TextKey = .folderAllow, startingAt folder: URL?) async throws -> URL {
+    static func makePanel() -> NSOpenPanel {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
+        // macOS may refuse to activate this app after a drop. The list that opens then would cover the question.
+        panel.level = .modalPanel
+        return panel
+    }
+
+    private func ask(_ message: String, prompt: TextKey = .folderAllow, startingAt folder: URL?) async throws -> URL {
+        let panel = Self.makePanel()
         panel.directoryURL = folder
         panel.message = message
         panel.prompt = language.text(prompt)
         NSApp.activate()
         let answer = await withCheckedContinuation { continuation in
             panel.begin { continuation.resume(returning: $0) }
+            // Without an active app the panel would open behind the windows of the app the files came from.
+            panel.orderFrontRegardless()
         }
         guard answer == .OK, let chosen = panel.url else { throw CancellationError() }
         return chosen

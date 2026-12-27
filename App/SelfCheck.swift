@@ -91,6 +91,12 @@ enum SelfCheck {
         return names() == ["Convert to JPG", "Convert to PDF", "Cancel"]
     }
 
+    /// After a drop another app stays active, so only a higher level keeps the question above the list and the shelf.
+    @MainActor
+    private static func checkFolderPanelLevel() -> Bool {
+        FolderAuthorizer.makePanel().level > .floating
+    }
+
     /// The app may always write to its own container, so nobody has to be asked.
     struct OwnFolder: FolderAuthorizing {
         func authorize(_ folder: URL) async throws -> FolderGrant { FolderGrant() }
@@ -104,6 +110,7 @@ enum SelfCheck {
               !Brand.title.contains("$") else { return 12 }
         guard checkWheelAccessibility() else { return 8 }
         guard checkWheelKeyChange() else { return 13 }
+        guard checkFolderPanelLevel() else { return 14 }
         let log = EventLog(sinks: [OutputSink()])
         let service = Brand.serviceIdentifier
         let client = ServiceClient(
