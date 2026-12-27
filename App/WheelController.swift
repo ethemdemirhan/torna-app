@@ -107,8 +107,10 @@ final class WheelController {
             key: model.pressedKind)
         switch action {
         case .open(let kind):
-            // Asks only whether files are present. Their names are read when they are over the wheel.
+            // Nothing is read before the key asks for the wheel.
             guard pasteboard.availableType(from: [.fileURL]) != nil else { return }
+            // macOS reports a drag to the wheel only when the pointer moves. Waiting for that would leave the wheel empty.
+            view.carry(WheelView.files(on: pasteboard))
             show(kind, at: NSEvent.mouseLocation, slices: nil)
         case .end:
             view.forgetFiles()

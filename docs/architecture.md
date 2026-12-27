@@ -45,7 +45,7 @@ The app shows windows and moves bytes. The service reads the content of files. I
 ## Wheel and folder permission
 
 - Global monitors watch mouse events only. Watching keys would need the Accessibility permission, so the state of the keys is read when the mouse moves and by a short timer during a drag.
-- While something is dragged, the app reads only the change counter of the drag clipboard and whether it holds files. File names are read when the files are over the wheel, and forgotten when the drag ends.
+- While something is dragged, the app reads only the change counter of the drag clipboard and whether it holds files. File names are read when a key opens the wheel, so that it opens filled, and forgotten when the drag ends.
 - Holding two keys opens nothing, so the shortcuts of Finder keep working.
 - **Choose Files** opens the same wheel for keyboard and VoiceOver.
 - The sandbox does not allow writing next to a dropped file. The app asks for the folder once and remembers the permission as a security-scoped bookmark.

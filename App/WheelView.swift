@@ -19,7 +19,7 @@ final class WheelView: NSView {
 
     /// Nil until a drag has told us what it carries.
     private var options: [WheelSlice]?
-    /// What the current drag carries, once it has been over the wheel. Kept so another key can fill the wheel at once.
+    /// What the current drag carries. Known before the wheel opens, so it never opens empty.
     private var carried: [URL]?
     private var kind = WheelKind.convert
     private var find: ([URL]) -> [WheelSlice] = { _ in [] }
@@ -62,6 +62,9 @@ final class WheelView: NSView {
         updateElements()
         needsDisplay = true
     }
+
+    /// Files of a drag that opens the wheel. The next `reset` fills it for them.
+    func carry(_ files: [URL]) { carried = files.isEmpty ? nil : files }
 
     /// The drag is over. The next one may carry other files.
     func forgetFiles() { carried = nil }
@@ -212,9 +215,8 @@ final class WheelView: NSView {
 
     // MARK: Drag and drop
 
-    private func files(_ info: any NSDraggingInfo) -> [URL] {
-        info.draggingPasteboard.readObjects(
-            forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+    static func files(on pasteboard: NSPasteboard) -> [URL] {
+        pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
     }
 
     private func operation(_ info: any NSDraggingInfo) -> NSDragOperation {
@@ -227,7 +229,9 @@ final class WheelView: NSView {
     }
 
     override func draggingEntered(_ sender: any NSDraggingInfo) -> NSDragOperation {
-        receive(files(sender))
+        let files = Self.files(on: sender.draggingPasteboard)
+        // Usually the wheel is already filled for them. Searching a folder twice would only take time.
+        if files != carried || options?.isEmpty != false { receive(files) }
         return operation(sender)
     }
 
@@ -247,7 +251,7 @@ final class WheelView: NSView {
     override func draggingEnded(_ sender: any NSDraggingInfo) { onDragEnded?() }
 
     override func performDragOperation(_ sender: any NSDraggingInfo) -> Bool {
-        let files = files(sender)
+        let files = Self.files(on: sender.draggingPasteboard)
         // The slice the user saw highlighted, never one that appeared under a resting pointer.
         guard let index = highlighted, let options, options.indices.contains(index),
               !files.isEmpty else { return false }

@@ -45,7 +45,7 @@ Uygulama pencereleri gösterir ve bayt taşır. Dosyaların içeriğini servis o
 ## Çark ve klasör izni
 
 - Global izleyiciler yalnızca fare olaylarını görür. Tuşları izlemek Erişilebilirlik izni isterdi, bu yüzden tuşların durumu fare hareket ettiğinde ve sürükleme sırasında kısa aralıklı bir zamanlayıcıyla okunur.
-- Sürükleme sırasında yalnızca sürükleme panosunun sayacı ve dosya taşıyıp taşımadığı okunur. Dosya adları, dosyalar çarkın üstüne gelince okunur ve sürükleme bitince unutulur.
+- Sürükleme sırasında yalnızca sürükleme panosunun sayacı ve dosya taşıyıp taşımadığı okunur. Dosya adları bir tuş çarkı açınca okunur, böylece çark dolu açılır, ve sürükleme bitince unutulur.
 - İki tuşa birden basmak çark açmaz, böylece Finder'ın kısayolları çalışmayı sürdürür.
 - **Dosya Seç** aynı çarkı klavye ve VoiceOver için açar.
 - Sandbox, bırakılan dosyanın yanına yazmaya izin vermez. Uygulama klasörü bir kez sorar ve izni security-scoped bookmark olarak hatırlar.

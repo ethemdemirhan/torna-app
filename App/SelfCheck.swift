@@ -84,7 +84,11 @@ enum SelfCheck {
         // The next drag may carry other files.
         view.forgetFiles()
         view.reset(.convert, slices: nil, find: slices)
-        return names() == ["Cancel"]
+        guard names() == ["Cancel"] else { return false }
+        // The wheel of a new drag is filled before macOS reports the drag to it.
+        view.carry([URL(filePath: "/sample.png")])
+        view.reset(.convert, slices: nil, find: slices)
+        return names() == ["Convert to JPG", "Convert to PDF", "Cancel"]
     }
 
     /// The app may always write to its own container, so nobody has to be asked.
