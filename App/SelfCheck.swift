@@ -97,6 +97,35 @@ enum SelfCheck {
         FolderAuthorizer.makePanel().level > .floating
     }
 
+    /// Opening the log again shows the newest event first, while an export always runs from old to new.
+    @MainActor
+    private static func checkLogOrder() async throws -> Bool {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        defer { do { try FileManager.default.removeItem(at: folder) } catch { assertionFailure("Log folder was left behind") } }
+        // Two events share a moment, and one has no duration.
+        let samples: [(second: Double, duration: Int64?)] = [(1, 100), (2, 20), (2, nil), (3, 3)]
+        let records = samples.map {
+            LogRecord(
+                timestamp: Date(timeIntervalSince1970: $0.second), level: .info, event: .stepFinished, component: .app,
+                trace: nil, fields: LogFields(durationMs: $0.duration), environment: .current())
+        }
+        let text = try LogReader.diagnostics(records)
+        try Data(text.utf8).write(to: folder.appending(path: "events-1970-01-01.jsonl"))
+        let model = LogModel(reader: LogReader(folder: folder))
+        await model.open()
+        guard model.entries.map(\.id) == [3, 2, 1, 0], model.openings == 1 else { return false }
+        model.order = [KeyPathComparator(\.duration, comparator: EmptyLast<Int64>())]
+        guard model.entries.map(\.id) == [3, 1, 0, 2] else { return false }
+        // Refresh and a new search load again and keep the order.
+        await model.load()
+        guard model.entries.map(\.id) == [3, 1, 0, 2] else { return false }
+        model.prepareExport()
+        guard model.export == text else { return false }
+        await model.open()
+        return model.entries.map(\.id) == [3, 2, 1, 0] && model.openings == 2
+    }
+
     /// The app may always write to its own container, so nobody has to be asked.
     struct OwnFolder: FolderAuthorizing {
         func authorize(_ folder: URL) async throws -> FolderGrant { FolderGrant() }
@@ -119,6 +148,7 @@ enum SelfCheck {
         let convert = ConvertFiles(service: XPCConversionService(client: client, limits: Limits()), folders: OwnFolder(), log: log)
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         do {
+            guard try await checkLogOrder() else { return 15 }
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
             let png = folder.appending(path: "valid.png")
             let fake = folder.appending(path: "fake.png")

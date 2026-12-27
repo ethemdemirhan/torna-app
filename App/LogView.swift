@@ -8,20 +8,25 @@ import UniformTypeIdentifiers
 @Observable
 final class LogModel {
     var search = ""
-    private(set) var entries: [Entry] = []
+    private(set) var entries: [LogEntry] = []
+    var order = LogEntry.newestFirst { didSet { entries = entries.ordered(by: order) } }
+    /// Counts how often the window was opened, so the list can move back to its top.
+    private(set) var openings = 0
     private(set) var failure: ErrorCode?
     var export: String?
     @ObservationIgnored private let reader: LogReader
-
-    struct Entry: Identifiable {
-        let id: Int
-        let record: LogRecord
-    }
 
     init(reader: LogReader) { self.reader = reader }
 
     private var query: String { search.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
     var isInvalid: Bool { !query.isEmpty && TraceID(query) == nil }
+
+    /// Every opening starts with the newest event, whatever order was chosen before.
+    func open() async {
+        order = LogEntry.newestFirst
+        await load()
+        openings += 1
+    }
 
     func load() async {
         guard !isInvalid else {
@@ -31,7 +36,7 @@ final class LogModel {
         do {
             let records = try await reader.records(trace: TraceID(query))
             try Task.checkCancellation()
-            entries = records.enumerated().map { Entry(id: $0.offset, record: $0.element) }
+            entries = records.enumerated().map { LogEntry(id: $0.offset, record: $0.element) }.ordered(by: order)
             failure = nil
         } catch is CancellationError {
             return // a newer search has replaced this one
@@ -42,7 +47,8 @@ final class LogModel {
     }
 
     func prepareExport() {
-        do { export = try LogReader.diagnostics(entries.map(\.record)) } catch { failure = .internalError }
+        // A diagnostics file is read from old to new, whatever the screen shows.
+        do { export = try LogReader.diagnostics(entries.sorted { $0.id < $1.id }.map(\.record)) } catch { failure = .internalError }
     }
 
     /// Never replaces a file, even when the save panel would allow it.
@@ -79,29 +85,7 @@ struct LogView: View {
                     // Fills the window, so the search field stays at the top.
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                Table(model.entries) {
-                    TableColumn(Text(verbatim: text(.logTime))) { entry in
-                        cell(entry.record.timestamp.formatted(.dateTime.day().month().hour().minute().second()
-                            .secondFraction(.fractional(3)).locale(language.selection.locale)))
-                    }
-                    .width(min: 130)
-                    TableColumn(Text(verbatim: text(.logLevel))) { cell($0.record.level.rawValue) }.width(50)
-                    TableColumn(Text(verbatim: text(.logJob))) { cell($0.record.trace?.jobId?.description) }.width(55)
-                    TableColumn(Text(verbatim: text(.logEvent))) { entry in
-                        cell(entry.record.fields.step?.rawValue ?? entry.record.event.rawValue)
-                            .help(entry.record.message)
-                    }
-                    .width(min: 140)
-                    TableColumn(Text(verbatim: text(.logResult))) { entry in
-                        cell(entry.record.fields.errorCode?.rawValue ?? entry.record.fields.outcome?.rawValue)
-                    }
-                    .width(min: 120)
-                    TableColumn(Text(verbatim: text(.logDuration))) { entry in
-                        cell(entry.record.fields.durationMs.map { "\($0) ms" })
-                    }
-                    .width(70)
-                    TableColumn(Text(verbatim: text(.failureTrace))) { cell($0.record.trace?.traceId.description) }
-                }
+                ScrollViewReader { table($0) }
             }
         }
         .padding(14)
@@ -111,6 +95,35 @@ struct LogView: View {
             exportSheet(model.export ?? "")
         }
         .environment(\.locale, language.selection.locale)
+    }
+
+    private func table(_ scroll: ScrollViewProxy) -> some View {
+        let text = language.text
+        return Table(model.entries, sortOrder: $model.order) {
+            TableColumn(Text(verbatim: text(.logTime)), value: \.time) { entry in
+                cell(entry.time.formatted(.dateTime.day().month().hour().minute().second()
+                    .secondFraction(.fractional(3)).locale(language.selection.locale)))
+            }
+            .width(min: 130)
+            TableColumn(Text(verbatim: text(.logLevel)), value: \.level) { cell($0.level.rawValue) }.width(60)
+            TableColumn(Text(verbatim: text(.logJob)), value: \.job, comparator: EmptyLast<Int>()) { entry in
+                cell(entry.record.trace?.jobId?.description)
+            }
+            .width(55)
+            TableColumn(Text(verbatim: text(.logEvent)), value: \.event) { cell($0.event).help($0.record.message) }
+                .width(min: 140)
+            TableColumn(Text(verbatim: text(.logResult)), value: \.result, comparator: EmptyLast<String>()) { cell($0.result) }
+                .width(min: 120)
+            TableColumn(Text(verbatim: text(.logDuration)), value: \.duration, comparator: EmptyLast<Int64>()) { entry in
+                cell(entry.duration.map { "\($0) ms" })
+            }
+            .width(75)
+            TableColumn(Text(verbatim: text(.failureTrace)), value: \.trace, comparator: EmptyLast<String>()) { cell($0.trace) }
+        }
+        .onChange(of: model.openings) {
+            // .top would also centre the columns sideways.
+            if let first = model.entries.first { scroll.scrollTo(first.id, anchor: .topLeading) }
+        }
     }
 
     private func cell(_ value: String?) -> Text { Text(verbatim: value ?? "–").font(.callout.monospaced()) }

@@ -2,6 +2,16 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- Every column of the log can be sorted
+
+### Changed
+
+- The log opens with the newest event on top
+
 ## [0.1.3] - 2026-12-27
 
 ### Fixed

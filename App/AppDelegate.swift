@@ -79,7 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         window.title = environment.language.text(.logTitle)
         logWindow = window
         present(window)
-        Task { await logModel.load() }
+        Task { await logModel.open() }
     }
 
     @objc func showShelf() {
