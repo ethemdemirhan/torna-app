@@ -106,20 +106,19 @@ open .build/Release/Torna.app
 
 Torna güncellemeleri kendisi denetlemez. Yeni sürümler [sürümler sayfasında](https://github.com/ethemdemirhan/torna-app/releases) yayımlanır, GitHub'da **Watch → Custom → Releases** seçerseniz size bildirilir.
 
-Önce Torna'dan çıkın. Raf listesi boşalır, dosyalarınız ve ayarlarınız kalır. Sonra:
+Dosyalarınız ve ayarlarınız kalır. Torna'nın kapanması gerektiği için raf listesi boşalır.
 
-- **İndirilen uygulama:** yeni `.dmg` dosyasını yukarıdaki gibi kurun ve **Değiştir** seçeneğini seçin.
-- **Kaynaktan derlenen uygulama:** `torna-app` klasöründe şunları çalıştırın. **Applications** içindeki kopya, yalnızca derleme başarılı olursa yenisiyle değişir:
+- **İndirilen uygulama:** Torna'dan çıkın, yeni `.dmg` dosyasını yukarıdaki gibi kurun ve **Değiştir** seçeneğini seçin.
+- **Kaynaktan derlenen uygulama:** `torna-app` klasöründe şunu çalıştırın. Torna'dan çıkar, yeni sürümü çeker, derler ve açar:
 
 ```sh
-git pull --ff-only &&
+osascript -e 'quit app "Torna"' &&
+  git pull --ff-only &&
   scripts/build.sh Release &&
-  rm -rf /Applications/Torna.app &&
-  ditto .build/Release/Torna.app /Applications/Torna.app &&
-  open /Applications/Torna.app
+  open .build/Release/Torna.app
 ```
 
-Güncellemeden sonra macOS klasör izinlerini yeniden sorabilir.
+Uygulamayı **Applications** klasörüne kopyaladıysanız oradakini `.build/Release` içindeki yenisiyle değiştirin. macOS bir kez Terminal'in Torna'yı denetlemesine izin verip vermediğinizi, güncellemeden sonra da klasör izinlerini yeniden sorabilir.
 
 ## Belgeler
 

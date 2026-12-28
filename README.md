@@ -106,20 +106,19 @@ Version 0.1.0 was tested on Apple silicon with macOS 26 and 27, versions 0.1.1 t
 
 Torna never looks for updates itself. New versions are on the [releases page](https://github.com/ethemdemirhan/torna-app/releases), and **Watch → Custom → Releases** on GitHub tells you about them.
 
-Quit Torna first. This empties the shelf list, but your files and settings stay. Then:
+Your files and settings stay. The shelf list is emptied, because Torna has to quit.
 
-- **Downloaded app:** install the new `.dmg` as above and choose **Replace**.
-- **Built from source:** run this in the `torna-app` folder. Only if the build succeeds, it replaces the copy in **Applications**:
+- **Downloaded app:** quit Torna, install the new `.dmg` as above and choose **Replace**.
+- **Built from source:** run this in the `torna-app` folder. It quits Torna, gets the newest version, builds it and opens it:
 
 ```sh
-git pull --ff-only &&
+osascript -e 'quit app "Torna"' &&
+  git pull --ff-only &&
   scripts/build.sh Release &&
-  rm -rf /Applications/Torna.app &&
-  ditto .build/Release/Torna.app /Applications/Torna.app &&
-  open /Applications/Torna.app
+  open .build/Release/Torna.app
 ```
 
-macOS may ask for folder permissions again after an update.
+If you copied the app to **Applications**, replace that copy with the new one from `.build/Release`. macOS may ask once whether Terminal may control Torna, and after an update it may ask for folder permissions again.
 
 ## Documentation
 
