@@ -3,7 +3,7 @@
 ## Installation
 
 1. Open the disk image (`.dmg`) and drag the app to **Applications**. Any other folder works too, for example one in your home folder.
-2. Open the app. The first time, macOS says that it could not verify it: allow it in **System Settings → Privacy & Security → Open Anyway**. An icon appears in the menu bar. The app stays there when you close its window.
+2. Open the app. The first time, macOS says that it could not verify it: allow it in **System Settings → Privacy & Security → Open Anyway**. An icon appears in the menu bar. The app stays there when you close its window or choose **Quit** in the Dock. To end it, choose **Quit** in the menu of that icon.
 3. For another language: **Settings → General → Language**.
 
 To remove it, quit the app and move it to the Trash. Settings, history and log stay in the app's own folder in `~/Library/Containers`.

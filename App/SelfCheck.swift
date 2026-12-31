@@ -97,6 +97,18 @@ enum SelfCheck {
         FolderAuthorizer.makePanel().level > .floating
     }
 
+    /// Only the Dock's own Quit keeps the app in the menu bar. macOS lets nobody write the sender of an event,
+    /// so the sender is checked apart from the event.
+    @MainActor
+    private static func checkDockQuit() -> Bool {
+        guard let dock = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.dock").first else { return false }
+        let unsigned = NSAppleEventDescriptor(
+            eventClass: kCoreEventClass, eventID: kAEQuitApplication, targetDescriptor: .currentProcess(),
+            returnID: AEReturnID(kAutoGenerateReturnID), transactionID: AETransactionID(kAnyTransactionID))
+        return AppDelegate.isDock(dock.processIdentifier) && !AppDelegate.isDock(getpid())
+            && !AppDelegate.isQuitFromDock(unsigned) && !AppDelegate.isQuitFromDock(nil)
+    }
+
     /// Opening the log again shows the newest event first, while an export always runs from old to new.
     @MainActor
     private static func checkLogOrder() async throws -> Bool {
@@ -140,6 +152,7 @@ enum SelfCheck {
         guard checkWheelAccessibility() else { return 8 }
         guard checkWheelKeyChange() else { return 13 }
         guard checkFolderPanelLevel() else { return 14 }
+        guard checkDockQuit() else { return 16 }
         let log = EventLog(sinks: [OutputSink()])
         let service = Brand.serviceIdentifier
         let client = ServiceClient(

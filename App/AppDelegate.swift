@@ -62,6 +62,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     /// The app keeps living in the menu bar.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 
+    /// Quit in the Dock only puts the app away. The menus, the system and other apps still end it.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard Self.isQuitFromDock(NSAppleEventManager.shared().currentAppleEvent) else { return .terminateNow }
+        // An open question is answered first.
+        if NSApp.modalWindow == nil { moveToMenuBar() }
+        return .terminateCancel
+    }
+
+    static func isQuitFromDock(_ event: NSAppleEventDescriptor?) -> Bool {
+        guard let event, event.eventClass == kCoreEventClass, event.eventID == kAEQuitApplication,
+              let sender = event.attributeDescriptor(forKeyword: keySenderPIDAttr)?.int32Value else { return false }
+        return isDock(sender)
+    }
+
+    static func isDock(_ process: pid_t) -> Bool {
+        NSRunningApplication(processIdentifier: process)?.bundleIdentifier == "com.apple.dock"
+    }
+
+    /// Running conversions and the shelf go on. The next window brings the Dock icon back.
+    private func moveToMenuBar() {
+        for window in NSApp.windows where window.isVisible || window.isMiniaturized {
+            // A closed panel would leave the conversion waiting for its answer.
+            if let panel = window as? NSSavePanel { panel.cancel(nil) } else if window.styleMask.contains(.titled) { window.close() }
+        }
+        NSApp.setActivationPolicy(.accessory)
+    }
+
+    private func showInDock() {
+        if NSApp.activationPolicy() == .accessory { NSApp.setActivationPolicy(.regular) }
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         if !hasVisibleWindows { showMain() }
         return true
@@ -84,6 +115,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     @objc func showShelf() {
         shelfWindow.title = environment.language.text(.shelfTitle)
+        showInDock()
         shelfWindow.show()
     }
 
@@ -224,6 +256,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         let window = mainWindow ?? makeMainWindow()
         window.title = Brand.title
         mainWindow = window
+        showInDock()
         window.orderFrontRegardless()
     }
 
@@ -293,6 +326,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     }
 
     private func present(_ window: NSWindow) {
+        showInDock()
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
     }

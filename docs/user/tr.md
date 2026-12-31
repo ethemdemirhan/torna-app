@@ -3,7 +3,7 @@
 ## Kurulum
 
 1. Kurulum dosyasını (`.dmg`) açın, uygulamayı **Applications** klasörüne sürükleyin. Başka bir klasör de olur, örneğin ev klasörünüzdeki bir klasör.
-2. Uygulamayı açın. macOS ilk seferde uygulamayı doğrulayamadığını söyler: **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç** ile izin verin. Menü çubuğunda bir simge belirir. Pencereyi kapatsanız da uygulama orada çalışmayı sürdürür.
+2. Uygulamayı açın. macOS ilk seferde uygulamayı doğrulayamadığını söyler: **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç** ile izin verin. Menü çubuğunda bir simge belirir. Pencereyi kapatsanız veya Dock'ta **Çık** deseniz de uygulama orada çalışmayı sürdürür. Tamamen kapatmak için o simgenin menüsündeki çıkış komutunu seçin.
 3. Dil için: **Settings → General → Language → Türkçe**.
 
 Kaldırmak için uygulamadan çıkın ve onu Çöp Sepeti'ne taşıyın. Ayarlar, geçmiş ve günlük `~/Library/Containers` içinde, uygulamanın kendi klasöründe kalır.
