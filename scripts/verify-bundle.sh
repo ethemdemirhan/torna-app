@@ -3,6 +3,8 @@
 # Inspects the built product, not the source. Fails on anything not explicitly allowed.
 # No grep -q in pipes: it exits early, and pipefail would then hide a finding.
 set -uo pipefail
+# The text of a binary is not valid UTF-8, and grep would silently skip such lines.
+export LC_ALL=C
 cd "$(dirname "$0")/.."
 app="${1:-$(find .build/Release -maxdepth 1 -name '*.app' 2>/dev/null | head -1)}"
 [ -d "$app" ] || { echo "error: app bundle not found" >&2; exit 2; }

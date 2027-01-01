@@ -11,7 +11,11 @@ deny() { # description, regex, paths...
 code=(App Service Modules/Sources)
 deny "print and NSLog are forbidden" '(^|[^A-Za-z_.])(print|debugPrint|dump|NSLog)\(' "${code[@]}"
 deny "try! and as! are forbidden" '(try|as)!' "${code[@]}"
-deny "force unwrap is forbidden" '[A-Za-z0-9_)\]]!([.,;)\[ ]|$)' "${code[@]}"
+# In a POSIX bracket expression "]" must come first, a backslash does not escape it. The samples prove that the rule works.
+unwrap='[]A-Za-z0-9_)]!([].,;:)}[ ]|$)'
+[ "$(printf '%s\n' 'b = c!' 'a[0]!.x' 'f()!' 'h![0]' 'if !x { }' 'j != k' | grep -cE "$unwrap")" = 4 ] \
+  || { echo "FAIL: the rule for force unwraps does not work"; failures=$((failures + 1)); }
+deny "force unwrap is forbidden" "$unwrap" "${code[@]}"
 deny "empty catch is forbidden" 'catch[^{]*\{ *\}' "${code[@]}"
 deny "try? must state how the loss is reported" 'try\?.*$' App Service Modules/Sources/{Core,FileSecurity,ServiceBridge,Converters,Localization}
 deny "launching processes is forbidden" '(^|[^A-Za-z])(Process\(|NSTask|posix_spawn|system\(|popen\()' "${code[@]}"

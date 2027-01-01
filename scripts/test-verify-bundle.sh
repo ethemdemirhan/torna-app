@@ -43,4 +43,7 @@ copy link; ln -s /etc/hosts "$work/link.app/Contents/Resources/link"
 expect link "unexpected symbolic link"
 copy tampered; echo x >>"$work/tampered.app/Contents/Resources/en.lproj/Localizable.strings"
 expect tampered "app: signature is not valid"
+# The path stands next to bytes that are not valid UTF-8, as it can in a real binary.
+copy path; printf '\0\377\376%s/secret/file.swift\0' "$HOME" >>"$(find "$work/path.app/Contents/MacOS" -type f)"
+LC_ALL=en_US.UTF-8 expect path "binary contains a local user path"
 exit $((failures > 0))
